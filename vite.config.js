@@ -1,6 +1,8 @@
 import { defineConfig } from 'vite'
 
 export default defineConfig({
+  // Resolve assets from the project directory on GitHub Pages.
+  base: './',
   build: {
     rolldownOptions: {
       output: {
