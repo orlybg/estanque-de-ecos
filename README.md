@@ -1,18 +1,39 @@
 # Estanque de ecos
 
-Un juguete 3D de unos 3 a 5 minutos hecho con Three.js, JavaScript y Vite. Requiere Node.js 20 (desde 20.19) o 22.12 en adelante y un navegador con WebGL 2.
+**[Jugar en el navegador](https://orlybg.github.io/estanque-de-ecos/)** · [Construirlo a mano](docs/aprender.md#dos-puntos) · [Dirigir a un agente](docs/aprender.md#trabajar-con-un-agente)
 
-## Jugar
+Arrastra por el agua para guiar al koi hacia las luces. Al principio hay un solo pez. Cuando aparezca el segundo, fíjate en la curva que acaba de recorrer el primero.
 
-Usa `npm ci` solo si faltan las dependencias o necesitas reinstalarlas. Si el servidor del proyecto ya está activo, reutiliza su URL. Para iniciarlo desde la raíz del proyecto, ejecuta lo siguiente.
+Este juguete 3D nació de un ejercicio con Codex. La consigna era inventar una experiencia de tres a cinco minutos con una escena, un gesto y dos descubrimientos. Puedes jugar con ratón, pantalla táctil o las flechas del teclado. El botón **?** pausa la partida y da una pista. Necesitas un navegador con WebGL 2.
+
+## Primer experimento
+
+[Abre la guía](docs/aprender.md) para hacer un prototipo en un solo archivo HTML. Después puedes clonar el juego completo y probar a cambiar una sola cosa. En [koi.js](src/koi.js), dentro de `brocade`, sustituye `#ed390c` por `#6946dd`. Guarda y mira qué partes del pez cambian de color y cuáles conservan el dorado.
+
+## Jugar en tu equipo
+
+Usamos Git, Node.js 24 y npm. Desde una terminal, en la carpeta donde quieras guardar tu copia, ejecuta estos comandos.
 
 ```sh
+git clone https://github.com/orlybg/estanque-de-ecos.git
+cd estanque-de-ecos
+npm ci
 npm run dev -- --host 127.0.0.1 --port 5173 --strictPort
 ```
 
-Abre [el juego local](http://127.0.0.1:5173/). Si el puerto está ocupado por otro proyecto, elige uno libre y usa la URL que imprime Vite. Toca el agua, haz clic o arrastra para que el koi siga tu trazo. También puedes usar las flechas. El botón de ayuda pausa la partida y da una pista sobre la etapa actual. Al terminar puedes seguir jugando libremente.
+Abre [el estanque local](http://127.0.0.1:5173/). Para detenerlo pulsa Ctrl+C en esa terminal. La próxima vez basta con el último comando dentro del proyecto. Si ya está activo, reutiliza su URL. Si otro proyecto usa el puerto, cambia el número y abre la dirección que muestra Vite.
 
-## Verificar y servir la versión de producción
+## Dónde mirar
+
+| Si te preguntas… | Empieza aquí |
+| --- | --- |
+| ¿Qué pasa al arrastrar? | [main.js](src/main.js) conecta el puntero con la simulación y Three.js. |
+| ¿Cómo recuerda el agua? | [game.js](src/game.js) guarda posiciones y reconoce vueltas alrededor de las flores. |
+| ¿Cómo se dobla la cola? | [koi.js](src/koi.js) mueve una columna de 100 puntos y [art.js](src/art.js) construye las superficies. |
+| ¿De dónde salen los reflejos y las flores? | [water.js](src/water.js) calcula el color del agua, [garden.js](src/garden.js) da forma a los pétalos y [effects.js](src/effects.js) dibuja la estela. |
+| ¿Qué hace que suene a agua? | [sound.js](src/sound.js) sintetiza burbujas y salpicaduras con Web Audio. |
+
+## Probar y publicar
 
 ```sh
 npm test
@@ -20,4 +41,6 @@ npm run build
 npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
 ```
 
-Detén el servidor con Ctrl+C en su terminal. El build queda en `dist/`. El juego genera la geometría, las texturas y los sonidos en el navegador. Las fuentes Cormorant Garamond y DM Sans se sirven localmente.
+Las [pruebas](test/pond.test.js) usan el ejecutor de Node. Vite genera la versión estática en `dist/`. Abre la [vista previa](http://127.0.0.1:4173/) y detenla con Ctrl+C.
+
+Cada actualización de `main` en GitHub activa el [flujo de publicación](.github/workflows/pages.yml). Si las pruebas y la compilación pasan, GitHub Pages recibe el contenido de `dist/`. La [configuración de Vite](vite.config.js) genera rutas relativas para que las imágenes, las fuentes y los módulos se encuentren bajo `/estanque-de-ecos/`.

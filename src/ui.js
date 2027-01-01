@@ -38,6 +38,7 @@ export function controls(game, sound, reset) {
       : game.crown
       ? 'Rodea las tres flores juntas siguiendo el aro rosa. Cierra la vuelta en menos de cuatro segundos, sin atravesar el centro.'
       : help[game.paired ? 1 : game.chapter]
+    $('source').hidden = restarting
     $('confirm').hidden = !restarting
     $('close').textContent = restarting ? 'Cancelar' : 'Seguir jugando'
     dialog.showModal()

@@ -243,6 +243,14 @@ dialog {
   background: linear-gradient(139deg, #0f3b39ef, #051f25f7);
   box-shadow: 0 25px 75px #00151a80;
 }
+#source {
+  display: inline-block;
+  margin-top: 18px;
+  padding: 5px;
+  color: var(--gold);
+  font-size: 14px;
+  text-underline-offset: 4px;
+}
 dialog::backdrop {
   background: #0011157a;
   backdrop-filter: blur(7px);
