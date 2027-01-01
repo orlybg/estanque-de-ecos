@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#052125" />
+    <link rel="icon" href="/lotus.svg" type="image/svg+xml" />
+    <title>Estanque de ecos</title>
+  </head>
+  <body>
+    <main>
+      <canvas
+        id="pond"
+        aria-label="Estanque de ecos. Toca o arrastra para guiar al koi. También puedes usar las flechas."
+      ></canvas>
+      <div class="shade"></div>
+      <header>
+        <div class="signature">
+          <img src="/lotus.svg" alt="" />
+          <div>
+            <h1>Estanque de <em>ecos</em></h1>
+            <p id="chapter"><span>I</span> <b></b> <span>El despertar</span></p>
+          </div>
+        </div>
+        <nav aria-label="Controles del juego">
+          <button id="audio" title="Silenciar" aria-label="Silenciar" aria-pressed="true">
+            <svg viewBox="0 0 24 24">
+              <path d="M11 4.5 6 9H3v6h3l5 4.5z" />
+              <path class="loud" d="M15 8q3.8 4 0 8m3-11q6.8 7 0 14" />
+              <path class="silent" d="m16 9 6 6m-6 0 6-6" />
+            </svg>
+          </button>
+          <button id="reset" title="Volver a empezar" aria-label="Volver a empezar">
+            <svg viewBox="0 0 24 24"><path d="M4 10a8.1 8.1 0 1 1 1.3 7m-1.5-12v5.1H9" /></svg>
+          </button>
+          <button id="help" title="Cómo jugar" aria-label="Cómo jugar">
+            <svg viewBox="0 0 24 24">
+              <path d="M8.7 8.4a3.47 3.47 0 1 1 5.4 2.84c-1.7 1.09-2.1 1.65-2.1 3.02" />
+              <circle cx="12" cy="18.3" r=".44" fill="currentColor" />
+            </svg>
+          </button>
+        </nav>
+      </header>
+      <footer>
+        <div id="progress" aria-hidden="true"></div>
+        <div id="prompt" aria-live="polite">
+          <svg id="gesture" viewBox="0 0 30 30">
+            <path
+              d="M10.5 12V6.1a2.1 2.1 0 0 1 4.2 0V12a2 2 0 0 1 4 .3v1.5a2 2 0 0 1 3.96.23v1.1c1.61-1.4 3.84-.36 3.84 1.58v2.58c0 3.04-1.1 5.39-2.8 7.21h-11L5.3 18a2.2 2.2 0 0 1 3-3.1l2.2 2.1zm-4-3.4a6.35 6.35 0 1 1 12.2 0"
+            />
+          </svg>
+          <span id="message"></span>
+        </div>
+      </footer>
+      <div class="announcement" aria-live="polite"></div>
+      <dialog aria-labelledby="dialog-title">
+        <img src="/lotus.svg" alt="" />
+        <h2 id="dialog-title"></h2>
+        <p id="description"></p>
+        <div class="actions">
+          <button id="close">Seguir jugando</button>
+          <button id="confirm">Reiniciar</button>
+        </div>
+      </dialog>
+    </main>
+    <script type="module" src="/src/main.js"></script>
+  </body>
+</html>

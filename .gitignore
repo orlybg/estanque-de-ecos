@@ -1,0 +1,43 @@
+# Dependencias, compilación y cachés
+node_modules/
+dist/
+.vite/
+.vite-temp/
+.cache/
+.npm/
+coverage/
+.nyc_output/
+test-results/
+playwright-report/
+*.log
+
+# Configuración privada y credenciales
+.env
+.env.*
+.envrc
+*.local
+.npmrc
+.netrc
+.git-credentials
+.aws/
+.ssh/
+secrets/
+.secrets/
+credentials/
+credentials
+credentials.*
+secrets.*
+service-account*.json
+service_account*.json
+*.pem
+*.key
+*.p12
+*.pfx
+*.jks
+id_rsa
+id_ed25519
+
+# Archivos locales del sistema y del editor
+.DS_Store
+*.swp
+*~
